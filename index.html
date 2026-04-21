@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enztree Ads — Get 10-15 New Students in 30 Days</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:      #0b0e14;
+      --dark:       #111520;
+      --card:       #161b27;
+      --border:     rgba(125, 194, 66, 0.18);
+      --green-hi:   #7dc242;
+      --green-mid:  #4e9d28;
+      --green-dark: #2d6a14;
+      --text:       #f0f2f5;
+      --muted:      #8a93a6;
+      --red:        #e04040;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--black);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      height: 72px;
+      background: rgba(11, 14, 20, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo img { height: 42px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 28px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--green-hi), var(--green-mid));
+      color: #fff;
+      box-shadow: 0 4px 24px rgba(125, 194, 66, 0.35);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(125, 194, 66, 0.5);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--green-hi);
+      border: 1.5px solid var(--green-hi);
+    }
+    .btn-outline:hover {
+      background: rgba(125, 194, 66, 0.1);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 100px 5% 80px;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('pic1.png') center center / cover no-repeat;
+      filter: brightness(0.28) saturate(0.6);
+      z-index: 0;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(11, 14, 20, 0.75) 0%,
+        rgba(11, 14, 20, 0.45) 60%,
+        rgba(45, 106, 20, 0.18) 100%
+      );
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(125, 194, 66, 0.12);
+      border: 1px solid rgba(125, 194, 66, 0.35);
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--green-hi);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .hero-badge span.dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--green-hi);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.4); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 22px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 .accent {
+      background: linear-gradient(90deg, var(--green-hi), var(--green-mid));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 560px;
+      margin-bottom: 36px;
+      font-weight: 400;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 60px;
+      flex-wrap: wrap;
+    }
+
+    .stat-item { }
+    .stat-item .num {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--green-hi);
+      line-height: 1;
+    }
+    .stat-item .label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 96px 5%; }
+
+    .section-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--green-hi);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 560px;
+      margin-bottom: 56px;
+    }
+
+    /* ── TRUST BAR ── */
+    .trust-bar {
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 40px 5%;
+      text-align: center;
+    }
+
+    .trust-bar p {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    .trust-logos {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .trust-logo-pill {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 8px;
+      padding: 10px 22px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* ── COMPARISON ── */
+    .comparison { background: var(--dark); }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .compare-card {
+      border-radius: 16px;
+      padding: 36px 32px;
+      border: 1px solid;
+    }
+
+    .compare-card.them {
+      background: rgba(224, 64, 64, 0.05);
+      border-color: rgba(224, 64, 64, 0.2);
+    }
+
+    .compare-card.us {
+      background: rgba(125, 194, 66, 0.06);
+      border-color: rgba(125, 194, 66, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .compare-card.us::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--green-dark), var(--green-hi));
+    }
+
+    .compare-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 28px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .compare-card.them h3 { color: var(--red); }
+    .compare-card.us h3 { color: var(--green-hi); }
+
+    .compare-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .compare-item .icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.65rem;
+      font-weight: 900;
+      margin-top: 2px;
+    }
+
+    .compare-card.them .icon {
+      background: rgba(224, 64, 64, 0.15);
+      color: var(--red);
+    }
+
+    .compare-card.us .icon {
+      background: rgba(125, 194, 66, 0.15);
+      color: var(--green-hi);
+    }
+
+    /* ── HOW IT WORKS ── */
+    .how-it-works { background: var(--black); }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .step-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 28px;
+      position: relative;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .step-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(125, 194, 66, 0.12);
+    }
+
+    .step-num {
+      font-size: 3rem;
+      font-weight: 900;
+      line-height: 1;
+      background: linear-gradient(135deg, var(--green-hi), var(--green-dark));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 16px;
+    }
+
+    .step-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .step-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* ── FAQ ── */
+    .faq { background: var(--dark); }
+
+    .faq-grid {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    details.faq-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    details.faq-item[open] {
+      border-color: rgba(125, 194, 66, 0.4);
+    }
+
+    details.faq-item summary {
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 24px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      user-select: none;
+      gap: 16px;
+    }
+
+    details.faq-item summary::-webkit-details-marker { display: none; }
+
+    details.faq-item summary .chevron {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(125, 194, 66, 0.1);
+      color: var(--green-hi);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      flex-shrink: 0;
+      transition: transform 0.2s;
+    }
+
+    details.faq-item[open] summary .chevron { transform: rotate(180deg); }
+
+    details.faq-item .faq-body {
+      padding: 0 24px 22px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.7;
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+    }
+
+    /* ── CTA SECTION ── */
+    .cta-section {
+      position: relative;
+      background: var(--black);
+      text-align: center;
+      overflow: hidden;
+      padding: 100px 5%;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 700px; height: 700px;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(ellipse, rgba(125, 194, 66, 0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-section .section-title { max-width: 640px; margin: 0 auto 16px; }
+    .cta-section .section-sub  { max-width: 500px; margin: 0 auto 40px; }
+
+    .cta-trust {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+      margin-top: 32px;
+    }
+
+    .cta-trust-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .cta-trust-item .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--green-hi);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding: 48px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    footer img { height: 36px; }
+
+    footer p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .compare-grid { grid-template-columns: 1fr; }
+      .steps-grid   { grid-template-columns: 1fr; }
+      footer { flex-direction: column; text-align: center; }
+      .hero-stats { gap: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">
+      <img src="logo.png" alt="Enztree Ads" />
+    </div>
+    <a href="https://calendly.com" class="btn btn-primary">Book a Free Call →</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Martial Arts Growth Agency
+      </div>
+      <h1>
+        Get <span class="accent">10–15+ New Students</span><br />
+        in 30 Days — or You Don't Pay.
+      </h1>
+      <p>
+        We run paid ads exclusively for striking &amp; martial arts gyms on a
+        pay-per-results basis. No long contracts, no wasted spend — just booked trial classes.
+      </p>
+      <div class="hero-cta">
+        <a href="#cta" class="btn btn-primary">Book a Free Strategy Call →</a>
+        <a href="#comparison" class="btn btn-outline">See How It Works</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="num">10–15+</div>
+          <div class="label">New students / month</div>
+        </div>
+        <div class="stat-item">
+          <div class="num">30</div>
+          <div class="label">Day guarantee</div>
+        </div>
+        <div class="stat-item">
+          <div class="num">$20</div>
+          <div class="label">Minimum daily ad spend</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <p>Trusted by leading martial arts schools</p>
+    <div class="trust-logos">
+      <div class="trust-logo-pill">Elite MMA</div>
+      <div class="trust-logo-pill">Iron Fist BJJ</div>
+      <div class="trust-logo-pill">Apex Striking</div>
+      <div class="trust-logo-pill">Champion's Gym</div>
+      <div class="trust-logo-pill">Warrior's Path</div>
+      <div class="trust-logo-pill">Summit Kickboxing</div>
+      <div class="trust-logo-pill">CrossGuard MMA</div>
+      <div class="trust-logo-pill">ProFight Academy</div>
+    </div>
+  </div>
+
+  <!-- COMPARISON -->
+  <section class="comparison" id="comparison">
+    <div class="section-tag">Why Enztree</div>
+    <div class="section-title">The difference is clear.</div>
+    <p class="section-sub">
+      Most agencies aren't built for martial arts gyms. We are — and we back it up with results, not promises.
+    </p>
+    <div class="compare-grid">
+      <div class="compare-card them">
+        <h3>❌ &nbsp;Other Agencies</h3>
+        <div class="compare-item">
+          <span class="icon">✕</span>
+          Lock you into long-term contracts
+        </div>
+        <div class="compare-item">
+          <span class="icon">✕</span>
+          Charge you regardless of results
+        </div>
+        <div class="compare-item">
+          <span class="icon">✕</span>
+          Not built for martial arts gyms
+        </div>
+        <div class="compare-item">
+          <span class="icon">✕</span>
+          Just send you leads — no follow-up
+        </div>
+        <div class="compare-item">
+          <span class="icon">✕</span>
+          Overpromise, underdeliver
+        </div>
+        <div class="compare-item">
+          <span class="icon">✕</span>
+          You're just another customer
+        </div>
+      </div>
+      <div class="compare-card us">
+        <h3>✓ &nbsp;Enztree Ads</h3>
+        <div class="compare-item">
+          <span class="icon">✓</span>
+          Month-to-month agreements only
+        </div>
+        <div class="compare-item">
+          <span class="icon">✓</span>
+          Pay-per-appointment model — results first
+        </div>
+        <div class="compare-item">
+          <span class="icon">✓</span>
+          Purpose-built for striking &amp; martial arts gyms
+        </div>
+        <div class="compare-item">
+          <span class="icon">✓</span>
+          We text, call, and book every lead for you
+        </div>
+        <div class="compare-item">
+          <span class="icon">✓</span>
+          Realistic goals, monthly performance reports
+        </div>
+        <div class="compare-item">
+          <span class="icon">✓</span>
+          A true growth partner, not a vendor
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-it-works">
+    <div class="section-tag">The Process</div>
+    <div class="section-title">Simple. Proven. Repeatable.</div>
+    <p class="section-sub">
+      We handle everything from ad creation to lead booking — you just confirm attendance.
+    </p>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <h3>We Launch Your Ads</h3>
+        <p>
+          We build and run high-converting ad campaigns on the platforms your audience actually uses —
+          starting with just $20/day in ad spend.
+        </p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <h3>We Follow Up For You</h3>
+        <p>
+          Every lead is texted, called, and scheduled into a free trial class by our team.
+          No tech skills required — we handle all of it.
+        </p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <h3>You Confirm & Grow</h3>
+        <p>
+          All you do is confirm when leads show up. We handle no-shows and rescheduling.
+          You get monthly reports so you always know your ROI.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq">
+    <div class="section-tag">FAQ</div>
+    <div class="section-title">Common questions.</div>
+    <p class="section-sub">Everything you need to know before booking a call.</p>
+    <div class="faq-grid">
+      <details class="faq-item">
+        <summary>
+          How much does it cost to get started?
+          <span class="chevron">▾</span>
+        </summary>
+        <div class="faq-body">
+          The minimum starting investment is <strong>$20 USD per day in ad spend</strong>.
+          This goes directly to the ad platforms — we manage everything on top of that.
+          You can scale up as results come in.
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>
+          Who handles the leads after they come in?
+          <span class="chevron">▾</span>
+        </summary>
+        <div class="faq-body">
+          We do. Our team handles all lead follow-up including texting, calling, and booking them
+          into a free trial class at your gym. You don't need to chase anyone down.
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>
+          Do I need any tech experience to get started?
+          <span class="chevron">▾</span>
+        </summary>
+        <div class="faq-body">
+          None at all. We handle the full setup and provide guidance every step of the way.
+          You won't need to touch any software or platform yourself.
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>
+          How much of my time will this take each day?
+          <span class="chevron">▾</span>
+        </summary>
+        <div class="faq-body">
+          Minimal. Your only job is to confirm when booked leads show up to their trial class.
+          If someone doesn't show, we handle the rescheduling — not you.
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>
+          Are there any long-term commitments?
+          <span class="chevron">▾</span>
+        </summary>
+        <div class="faq-body">
+          No. We operate on <strong>month-to-month agreements</strong>. We earn your business
+          by delivering results — not by locking you into a contract you can't get out of.
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" id="cta">
+    <div class="section-tag" style="text-align:center;">Ready to Grow?</div>
+    <div class="section-title">
+      Let's get your gym<br />10–15 new students this month.
+    </div>
+    <p class="section-sub">
+      Book a free 30-minute strategy call. No pressure, no obligation —
+      just a clear plan for how we can fill your gym.
+    </p>
+    <a href="https://calendly.com" class="btn btn-primary" style="font-size:1rem; padding:16px 40px;">
+      Book My Free Call →
+    </a>
+    <div class="cta-trust">
+      <div class="cta-trust-item"><span class="dot"></span>No long-term contracts</div>
+      <div class="cta-trust-item"><span class="dot"></span>Pay per results</div>
+      <div class="cta-trust-item"><span class="dot"></span>30-day guarantee</div>
+      <div class="cta-trust-item"><span class="dot"></span>Built for martial arts gyms</div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <img src="logo.png" alt="Enztree Ads" />
+    <p>© 2025 Enztree Ads. All rights reserved.</p>
+    <p style="font-size:0.78rem;">Martial Arts Growth Agency</p>
+  </footer>
+
+</body>
+</html>
